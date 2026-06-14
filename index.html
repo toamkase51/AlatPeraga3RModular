@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif Gunung Berapi - SMA Negeri Saenam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            background-color: #0f0f12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            font-family: 'Poppins', sans-serif;
+            color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #16161a;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            border: 1px solid #2a2a35;
+        }
+
+        /* BACKGROUND DECORATION */
+        .bg-gradient {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.12) 0%, rgba(22, 22, 26, 0) 70%);
+            z-index: 0;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            width: 100%;
+            display: flex;
+        }
+
+        /* LEFT SIDE - CONTENT (50%) */
+        .left-panel {
+            width: 50%;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(90deg, #16161a 85%, rgba(22,22,26,0) 100%);
+            overflow-y: auto;
+        }
+
+        /* RIGHT SIDE - SIMULATION 3D/AR (50% FULL) */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            background-color: #050508;
+            position: relative;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: radial-gradient(circle, #1a1a24 0%, #050508 100%);
+        }
+
+        /* TYPOGRAPHY */
+        h1 { 
+            font-size: 52px; 
+            line-height: 1.15; 
+            margin-bottom: 20px; 
+            color: #ff5500; 
+            font-weight: 700;
+        }
+        h2 { 
+            font-size: 34px; 
+            margin-bottom: 25px; 
+            border-left: 5px solid #ff5500; 
+            padding-left: 18px; 
+            color: #ffffff;
+            font-weight: 600;
+        }
+        h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+        p { 
+            font-size: 16px; 
+            line-height: 1.6; 
+            color: #c5c5d2; 
+            margin-bottom: 20px; 
+        }
+        
+        .author-box {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a35;
+        }
+        .author-box p {
+            margin-bottom: 5px;
+            font-size: 15px;
+            color: #a0a0b0;
+        }
+
+        /* LISTS */
+        ul { list-style: none; }
+        li { 
+            font-size: 16px; 
+            margin-bottom: 18px; 
+            display: flex; 
+            align-items: flex-start;
+            gap: 12px;
+            color: #c5c5d2;
+            line-height: 1.5;
+        }
+        li i { color: #ff5500; margin-top: 4px; font-size: 18px; }
+
+        /* QUIZ STYLING */
+        .quiz-option {
+            background: #22222b;
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #323242;
+            font-size: 15px;
+            color: #e1e1e6;
+            display: flex;
+            align-items: center;
+        }
+        .quiz-option:hover { 
+            background: #2a2a37; 
+            border-color: #ff5500; 
+            transform: translateX(5px);
+        }
+        .quiz-option.correct { 
+            border-color: #00cc66; 
+            background: rgba(0, 204, 102, 0.1); 
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        /* TITLE SLIDE SPECIFIC */
+        .title-slide {
+            background: linear-gradient(135deg, #111116 0%, #221100 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .title-slide::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1600647337284-4bc8579638a2?auto=format&fit=crop&w=1280&q=80') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        .overlay {
+            position: relative;
+            z-index: 1;
+            padding: 50px 80px;
+            background: rgba(15, 15, 20, 0.75);
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #2a2a35;
+            max-width: 900px;
+        }
+
+        /* GRID CONTENT */
+        .grid-materi {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .card-sub {
+            background: #1e1e24; 
+            padding: 15px; 
+            border-radius: 8px;
+            border: 1px solid #2a2a35;
+        }
+        .card-sub h4 {
+            color: #ff5500;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        .card-sub p {
+            font-size: 13px;
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        /* NAV ACCENT */
+        .slide-badge {
+            background: rgba(255, 85, 0, 0.15);
+            color: #ff5500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 85, 0, 0.3);
+        }
+
+        .indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 60px;
+            font-size: 12px;
+            color: #62627a;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: HALAMAN UTAMA / COVER -->
+    <div class="slide-container title-slide" id="slide1">
+        <div class="overlay">
+            <span class="slide-badge" style="align-self: center; margin-bottom: 10px;">MEDIA PEMBELAJARAN INTERAKTIF</span>
+            <h1>GEOGRAFI: GUNUNG BERAPI</h1>
+            <p style="font-size: 20px; color: #e1e1e6; margin-bottom: 30px;">Materi Vulkanisme (Fenomena Geosfer) — Kelas X SMA / Fase E</p>
+            
+            <div class="author-box">
+                <p><strong>Penyusun:</strong> Toam Kase, S. Pd., Gr.</p>
+                <p>SMA Negeri Saenam</p>
+            </div>
+        </div>
+        <div class="indicator">Slide 1 dari 7</div>
+    </div>
+
+    <!-- SLIDE 2: TUJUAN PEMBELAJARAN -->
+    <div class="slide-container" id="slide2">
+        <div class="bg-gradient"></div>
+        <div class="slide-content">
+            <div class="left-panel">
+                <span class="slide-badge">PENDAHULUAN</span>
+                <h2>Tujuan Pembelajaran</h2>
+                <p>Setelah mengikuti pembelajaran menggunakan media interaktif ini, diharapkan Anda mampu:</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Mengidentifikasi jenis-jenis tipe gunung api berdasarkan bentuk dan karakteristik erupsinya.</li>
+                    <li><i class="fas fa-check-circle"></i> Menganalisis dampak positif dan negatif dari fenomena vulkanisme terhadap kehidupan manusia.</li>
+                    <li><i class="fas fa-check-circle"></i> Memahami langkah-langkah mitigasi kebencanaan pasca dan prabencana letusan gunung berapi.</li>
+                </ul>
+                <p style="margin-top: 25px; font-style: italic; color: #ff5500; font-size: 14px;">
+                    <i class="fas fa-arrow-right"></i> Silakan gunakan panel 3D di sebelah kanan untuk mengeksplorasi bentuk gunung api secara visual.
+                </p>
+            </div>
+            <div class="right-panel">
+                <!-- EMBED IFRAME ASSEMBLR EDU -->
+                <iframe class="iframe-container" src="https://asblr.com/jadNc2" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="indicator">Slide 2 dari 7</div>
+    </div>
+
+    <!-- SLIDE 3: URAIAN MATERI 1 (PENGERTIAN & KOMPONEN) -->
+    <div class="slide-container" id="slide3">
+        <div class="slide-content">
+            <div class="left-panel">
+                <span class="slide-badge">MATERI: KONSEP DASAR</span>
+                <h2>Apa itu Vulkanisme?</h2>
+                <p>Vulkanisme adalah peristiwa atau proses mengalirnya magma dari dalam samudra atau interior bumi (astenosfer) menuju ke kerak bumi hingga keluar ke permukaan bumi.</p>
+                
+                <div style="background: #1c1c24; padding: 20px; border-radius: 10px; border: 1px solid #2d2d3d; margin-top: 10px;">
+                    <p style="margin-bottom: 10px; color: #ff5500; font-weight: 600; font-size: 15px;">Struktur Utama Interior Gunung Api:</p>
+                    <ul style="gap: 10px;">
+                        <li style="font-size: 14px; margin-bottom: 8px;"><i class="fas fa-fire" style="font-size: 14px;"></i> <strong>Dapur Magma (Batolit):</strong> Sumber magma utama.</li>
+                        <li style="font-size: 14px; margin-bottom: 8px;"><i class="fas fa-fire" style="font-size: 14px;"></i> <strong>Pipa Kepundan (Diatrema):</strong> Saluran vertikal magma.</li>
+                        <li style="font-size: 14px; margin-bottom: 0;"><i class="fas fa-fire" style="font-size: 14px;"></i> <strong>Kawah / Kaldera:</strong> Lubang ventilasi di puncak gunung.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="right-panel">
+                <iframe class="iframe-container" src="https://asblr.com/jadNc2" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="indicator">Slide 3 dari 7</div>
+    </div>
+
+    <!-- SLIDE 4: URAIAN MATERI 2 (BENTUK GUNUNG API) -->
+    <div class="slide-container" id="slide4">
+        <div class="slide-content">
+            <div class="left-panel">
+                <span class="slide-badge">MATERI: MORFOLOGI</span>
+                <h2>Bentuk-Bentuk Gunung Api</h2>
+                <p>Karakteristik magma (viskositas/kekentalan) dan tekanan gas magmatik menentukan struktur morfologi luar suatu gunung berapi:</p>
+                
+                <div class="grid-materi">
+                    <div class="card-sub">
+                        <h4>1. Tipe Strato (Kerucut)</h4>
+                        <p>Terbentuk akibat erupsi efusif dan eksplosif berselang-seling. Mayoritas gunung di Indonesia berbentuk strato.</p>
+                    </div>
+                    <div class="card-sub">
+                        <h4>2. Tipe Maar (Danau Kawah)</h4>
+                        <p>Terbentuk akibat satu kali erupsi eksplosif yang sangat kuat sehingga meruntuhkan puncak dan membentuk lubang besar.</p>
+                    </div>
+                    <div class="card-sub" style="grid-column: span 2;">
+                        <h4>3. Tipe Perisai (Shield Volcano)</h4>
+                        <p>Terbentuk dari lava yang sangat encer dengan tekanan gas rendah. Lerengnya sangat landai mirip perisai (contoh: Gunung Mauna Loa di Hawaii).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <iframe class="iframe-container" src="https://asblr.com/jadNc2" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="indicator">Slide 4 dari 7</div>
+    </div>
+
+    <!-- SLIDE 5: EVALUASI PILIHAN GANDA SOAL 1 -->
+    <div class="slide-container" id="slide5">
+        <div class="slide-content">
+            <div class="left-panel">
+                <span class="slide-badge" style="background: rgba(230, 140, 0, 0.15); color: #e68c00; border-color: rgba(230,140,0,0.3)">EVALUASI MANDIRI</span>
+                <h2>Uji Pemahaman — Soal 1</h2>
+                <h3>Magma yang keluar dan mengalir di permukaan bumi saat terjadi erupsi gunung berapi disebut...</h3>
+                
+                <div class="quiz-options-list">
+                    <div class="quiz-option">A. Intrusi Magma</div>
+                    <div class="quiz-option correct"><i class="fas fa-check" style="color: #00ff88; margin-right: 10px;"></i> B. Lava</div>
+                    <div class="quiz-option">C. Tefrit</div>
+                    <div class="quiz-option">D. Batolit</div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <iframe class="iframe-container" src="https://asblr.com/jadNc2" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="indicator">Slide 5 dari 7</div>
+    </div>
+
+    <!-- SLIDE 6: EVALUASI PILIHAN GANDA SOAL 2 -->
+    <div class="slide-container" id="slide6">
+        <div class="slide-content">
+            <div class="left-panel">
+                <span class="slide-badge" style="background: rgba(230, 140, 0, 0.15); color: #e68c00; border-color: rgba(230,140,0,0.3)">EVALUASI MANDIRI</span>
+                <h2>Uji Pemahaman — Soal 2</h2>
+                <h3>Sebagian besar gunung api aktif di kepulauan Indonesia memiliki bentuk kerucut berlapis-lapis yang diklasifikasikan sebagai tipe...</h3>
+                
+                <div class="quiz-options-list">
+                    <div class="quiz-option correct"><i class="fas fa-check" style="color: #00ff88; margin-right: 10px;"></i> A. Strato</div>
+                    <div class="quiz-option">B. Maar</div>
+                    <div class="quiz-option">C. Perisai</div>
+                    <div class="quiz-option">D. Kaldera</div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <iframe class="iframe-container" src="https://asblr.com/jadNc2" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="indicator">Slide 6 dari 7</div>
+    </div>
+
+    <!-- SLIDE 7: PENUTUP -->
+    <div class="slide-container" id="slide7">
+        <div class="bg-gradient" style="top: auto; bottom: -20%; right: auto; left: -10%; background: radial-gradient(circle, rgba(0, 204, 102, 0.08) 0%, rgba(22, 22, 26, 0) 70%);"></div>
+        <div class="slide-content">
+            <div class="left-panel" style="width: 100%; text-align: center; align-items: center; background: none; padding: 80px;">
+                <i class="fas fa-graduation-cap" style="font-size: 60px; color: #ff5500; margin-bottom: 25px;"></i>
+                <h2>Selesai Bereksplorasi!</h2>
+                <p style="max-width: 650px; font-size: 18px; margin-bottom: 40px;">
+                    Terima kasih telah menyelesaikan kegiatan belajar interaktif mengenai fenomena gunung berapi. Tetaplah waspada terhadap potensi bencana alam di sekitar kita melalui prinsip mitigasi yang tepat.
+                </p>
+                <div style="background: #1e1e24; padding: 20px 40px; border-radius: 10px; border: 1px solid #2a2a35;">
+                    <p style="margin-bottom: 5px; color: #ffffff; font-weight: 600;">Toam Kase, S. Pd., Gr.</p>
+                    <p style="font-size: 14px; color: #a0a0b0; margin-bottom: 0;">SMA Negeri Saenam &copy; 2026</p>
+                </div>
+            </div>
+        </div>
+        <div class="indicator">Slide 7 dari 7</div>
+    </div>
+
+</body>
+</html>
